@@ -4,8 +4,7 @@ const Header = () => {
 
     return (
         <div>
-            <img src={Logo} alt='logo-movie' style={{width: 500}}/>
-            <h1>Header</h1>
+            <img src={Logo} alt='logo-movie' style={{width: 300}}/>
         </div>
     )
 }
