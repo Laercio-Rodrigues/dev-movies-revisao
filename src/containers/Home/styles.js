@@ -34,7 +34,7 @@ export const Container = styled.div`
   justify-content: space-around;
   align-items: center;
   height: 100%;
-  max-width: 1900px;
+  max-width: 1200px;
   width: 100%;
 
     @media (max-width: 880px) {

@@ -11,6 +11,7 @@ import { useEffect, useState } from 'react';
 import Button from '../../components/Button';
 import Slider from '../../components/Slider';
 import { getImages } from '../../utils/getImages';
+import Modal from '../../components/Modal';
 
 const Home = () => {
   const [movie, setMovie] = useState();
@@ -25,7 +26,9 @@ const Home = () => {
         data: { results },
       } = await api.get('/movie/popular');
 
+      console.log(results);
       setMovie(results[2]);
+    
     };
 
     const getTopMovies = async () => {
@@ -72,6 +75,7 @@ const Home = () => {
     <>
       {movie && (
         <Background $isImg={getImages(movie.backdrop_path)}>
+          <Modal movieId={movie.id} />
           <Container>
             <Info>
               <h1>{movie.title}</h1>
@@ -89,7 +93,9 @@ const Home = () => {
       )}
       {topMovies && <Slider info={topMovies} title={'Top Filmes'} />}
       {topSeries && <Slider info={topSeries} title={'Top Séries'} />}
-      {popularSeries && <Slider info={popularSeries} title={'Séries Populares'} />}
+      {popularSeries && (
+        <Slider info={popularSeries} title={'Séries Populares'} />
+      )}
       {topPeople && <Slider info={topPeople} title={'Top Artistas'} />}
     </>
   );
