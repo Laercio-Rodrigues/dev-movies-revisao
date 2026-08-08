@@ -11,6 +11,6 @@ h2 {
 }
     .swiper-wrapper {
         display: flex;
-        gap: 10px;
+        gap: 2px;
     }
 `

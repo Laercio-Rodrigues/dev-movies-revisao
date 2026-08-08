@@ -18,7 +18,7 @@ export const Background = styled.div`
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: rgba(0, 0, 0, 0.6);
   }
 
   @media (max-width: 768px) {
@@ -34,8 +34,15 @@ export const Container = styled.div`
   justify-content: space-around;
   align-items: center;
   height: 100%;
-  max-width: 1400px;
+  max-width: 1900px;
   width: 100%;
+
+    @media (max-width: 880px) {
+    flex-direction: column-reverse;
+    gap: 20px;
+    padding: 0 20px;
+  }
+  
 
   @media (max-width: 768px) {
     flex-direction: column-reverse;
@@ -62,6 +69,19 @@ export const Info = styled.div`
     margin-bottom: 20px;
   }
 
+    @media (max-width: 880px) {
+    width: 100%;
+    text-align: center;
+
+    h1 {
+      font-size: 2.5rem;
+    }
+
+    p {
+      font-size: 16px;
+    }
+  }
+
   @media (max-width: 768px) {
     width: 100%;
     text-align: center;
@@ -86,8 +106,21 @@ export const Poster = styled.div`
   z-index: 2;
 
   img {
-    width: 400px;
+    width: 300px;
     border-radius: 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+
+    &:hover {
+      transform: scale(1.01);
+      filter: brightness(1.09);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.50);
+    }
+  }
+
+    @media (max-width: 880px) {
+    img {
+      width: 350px;
+    }
   }
 
   @media (max-width: 768px) {
@@ -106,4 +139,10 @@ export const Poster = styled.div`
 export const ContainerButtons = styled.div`
   display: flex;
   gap: 20px;
+
+  @media (max-width: 880px) {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+  }
 `;

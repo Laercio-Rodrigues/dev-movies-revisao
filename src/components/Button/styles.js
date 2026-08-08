@@ -32,6 +32,5 @@ export const ButtonRed = styled.button`
         background: #ff0000;
         box-shadow: 0px 0px 7px 15px rgb(255 0 0 / 30%);
         background: #ff0000;
-        color: #ffffff;
    }
 `

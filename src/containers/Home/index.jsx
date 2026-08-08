@@ -15,6 +15,9 @@ import { getImages } from '../../utils/getImages';
 const Home = () => {
   const [movie, setMovie] = useState();
   const [topMovies, setTopMovies] = useState();
+  const [topSeries, setTopSeries] = useState();
+  const [popularSeries, setPopularSeries] = useState();
+  const [topPeople, setTopPeople] = useState();
 
   useEffect(() => {
     const getMovies = async () => {
@@ -30,22 +33,45 @@ const Home = () => {
         data: { results },
       } = await api.get('/movie/top_rated');
 
-
-      console.log(results);
       setTopMovies(results);
+    };
 
+    const getTopSeries = async () => {
+      const {
+        data: { results },
+      } = await api.get('/tv/top_rated');
+
+      setTopSeries(results);
+    };
+
+    const getPopularSeries = async () => {
+      const {
+        data: { results },
+      } = await api.get('/tv/popular');
+
+      setPopularSeries(results);
+    };
+
+    const getTopPeople = async () => {
+      const {
+        data: { results },
+      } = await api.get('/person/popular');
+
+      console.log('top-Artistas', results);
+      setTopPeople(results);
     };
 
     getMovies();
     getTopMovies();
+    getTopSeries();
+    getPopularSeries();
+    getTopPeople();
   }, []);
 
   return (
     <>
       {movie && (
-        <Background
-          $isImg={getImages(movie.backdrop_path)}
-        >
+        <Background $isImg={getImages(movie.backdrop_path)}>
           <Container>
             <Info>
               <h1>{movie.title}</h1>
@@ -56,15 +82,15 @@ const Home = () => {
               </ContainerButtons>
             </Info>
             <Poster>
-              <img
-                src={getImages(movie.poster_path)}
-                alt={movie.title}
-              />
+              <img src={getImages(movie.poster_path)} alt={movie.title} />
             </Poster>
           </Container>
         </Background>
       )}
       {topMovies && <Slider info={topMovies} title={'Top Filmes'} />}
+      {topSeries && <Slider info={topSeries} title={'Top Séries'} />}
+      {popularSeries && <Slider info={popularSeries} title={'Séries Populares'} />}
+      {topPeople && <Slider info={topPeople} title={'Top Artistas'} />}
     </>
   );
 };
