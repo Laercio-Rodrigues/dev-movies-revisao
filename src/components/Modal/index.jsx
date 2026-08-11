@@ -1,25 +1,20 @@
 import { useEffect, useState } from 'react';
 import { Background, Container } from './styles';
-import api from '../../services/api';
+import { getMovieVideos } from '../../services/getData';
 
-const Modal = ({ movieId }) => {
+const Modal = ({ movieId, setShowModal }) => {
   const [movie, setMovie] = useState();
 
   useEffect(() => {
     const getMovies = async () => {
-      const {
-        data: { results },
-      } = await api.get(`/movie/${movieId}/videos`);
-
-      console.log(results[2]);
-      setMovie(results[2]);
+      setMovie(await getMovieVideos(movieId));
     };
 
     getMovies();
   }, []);
 
   return (
-    <Background>
+    <Background onClick={() => setShowModal(false)}>
       {movie && (
         <Container>
           <iframe

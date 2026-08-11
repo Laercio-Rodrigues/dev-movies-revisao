@@ -1,12 +1,12 @@
 import { ButtonRed, ButtonWhite } from './styles';
 
-const Button = ({ children, red }) => {
+const Button = ({ children, red, ...rest }) => {
   return (
     <>
       {red ? (
-        <ButtonRed>{children}</ButtonRed>
+        <ButtonRed {...rest}>{children}</ButtonRed>
       ) : (
-        <ButtonWhite>{children}</ButtonWhite>
+        <ButtonWhite {...rest}>{children}</ButtonWhite>
       )}
     </>
   );
