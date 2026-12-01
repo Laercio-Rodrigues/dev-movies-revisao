@@ -1,16 +1,46 @@
-# React + Vite
+# Dev Movies
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Catálogo de filmes e séries com dados da [TMDB](https://www.themoviedb.org/), em português.
 
-Currently, two official plugins are available:
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![styled-components](https://img.shields.io/badge/styled--components-DB7093?style=flat-square&logo=styledcomponents&logoColor=white)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Funcionalidades
 
-## React Compiler
+- Destaque do filme mais popular, com trailer em janela modal (YouTube)
+- Carrosséis de filmes populares, mais bem avaliados, séries e artistas populares
+- Página de detalhes do filme (em desenvolvimento): já busca em paralelo, com `Promise.all`, os dados do filme, os trailers, o elenco e os títulos parecidos
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tecnologias
 
-## Expanding the ESLint configuration
+React 19 · Vite · React Router · Axios · styled-components · Swiper · ESLint · Prettier
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Como rodar
+
+```bash
+npm install
+npm run dev               # http://localhost:5173
+```
+
+| Script | O que faz |
+| --- | --- |
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run build` | Gera a versão de produção em `dist/` |
+| `npm run lint` / `npm run lint:fix` | Confere / corrige o código com ESLint |
+| `npm run format` | Formata com Prettier |
+
+## Estrutura
+
+```
+src/
+  containers/   páginas: Home, Detail, Movies, Series
+  components/   Header, Slider, Card, Modal, Button
+  services/     cliente da API TMDB e funções de busca
+  layout/       layout padrão com o cabeçalho
+  routes/       rotas da aplicação
+```
+
+---
+
+Projeto desenvolvido na formação Full Stack da DevClub, por [Laércio Rodrigues](https://github.com/Laercio-Rodrigues) · [LinkedIn](https://www.linkedin.com/in/laerrciorodriguess)
